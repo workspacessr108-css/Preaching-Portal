@@ -28,12 +28,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       # Step 4: Build and Push Docker Image
+      # Step 4: Build and Push React Image
       - name: Build and Push React Image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./Dockerfile
           push: true
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/preaching-portal:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/preaching-portal:${{ github.sha }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/preaching-portal:v1.0.${{ github.run_number }}
