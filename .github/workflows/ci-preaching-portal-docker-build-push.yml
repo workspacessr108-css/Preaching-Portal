@@ -34,4 +34,4 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/preaching-portal:v1.0.${{ github.run_number }} - r
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/preaching-portal:v1.2.0.${{ github.run_number }} 
